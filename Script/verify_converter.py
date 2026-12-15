@@ -144,10 +144,19 @@ def main():
         assert len(base) == len(source['airports']['LFPG'])
         real = [feature for feature in lfpg['features']
                 if feature['properties'].get('geometry_palettes') == ['real']]
-        assert len(real) == 1614
-        assert sum(feature['geometry']['type'] == 'Point' for feature in real) == 1031
+        assert len(real) == 1617
+        assert sum(feature['geometry']['type'] == 'Point' for feature in real) == 1032
         assert sum(len(feature['geometry']['coordinates']) - 1 for feature in real
                    if feature['geometry']['type'] == 'Polygon') == 44
+        added = {feature['properties']['source_group']: feature for feature in real
+                 if feature['properties']['source_group'] in {
+                     'LFPG Real v3 069', 'LFPG Real v3 070', 'LFPG Real v3 071'}}
+        assert set(added) == {'LFPG Real v3 069', 'LFPG Real v3 070', 'LFPG Real v3 071'}
+        assert all(added[group]['geometry']['type'] == 'Polygon'
+                   and added[group]['properties']['vsmr_group_ids'] == ['base-terrain']
+                   for group in ('LFPG Real v3 069', 'LFPG Real v3 070'))
+        assert added['LFPG Real v3 071']['geometry']['type'] == 'Point'
+        assert added['LFPG Real v3 071']['properties']['name'] == 'S3'
         assert len([group for group in lfpg['vsmr_groups'] if group['id'].startswith('lvp-critical-')]) == 2
 
         lfmn = json.loads(actual_files['LFMN.geojson'])
