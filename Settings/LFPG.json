@@ -2231,6 +2231,36 @@
       "palettes": [
         "real"
       ]
+    },
+    {
+      "file": "LFPG Real v3 069.txt",
+      "style": "real-polygon.grassurface.00512f",
+      "groups": [
+        "base-terrain"
+      ],
+      "palettes": [
+        "real"
+      ]
+    },
+    {
+      "file": "LFPG Real v3 070.txt",
+      "style": "real-polygon.grassurface.00512f",
+      "groups": [
+        "base-terrain"
+      ],
+      "palettes": [
+        "real"
+      ]
+    },
+    {
+      "file": "LFPG Real v3 071.txt",
+      "style": "label.taxiways",
+      "groups": [
+        "labels-holding-points"
+      ],
+      "palettes": [
+        "real"
+      ]
     }
   ]
 }
