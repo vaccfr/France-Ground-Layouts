@@ -88,24 +88,7 @@ def main():
         actual_files = {p.name:p.read_bytes() for p in (scratch / 'GeoJSON').iterdir()}
         assert set(actual_files) == set(expected_files), 'Generated airport inventory changed'
         for name, expected in expected_files.items():
-            actual = actual_files[name]
-            if actual != expected:
-                # These outputs were already stale in master. Pin both sides of
-                # each unrelated mismatch, so only LFPG/LFMN are updated here.
-                known = {
-                    'LFST.geojson': ('1c657d22d82f23592f6b1e9a1d10d5757a56e1b516ab6b2b053295b1451d832b',
-                                     '1076faefdb688fd06a3e934810f4f6a0c8bffdc9dd18cc3ab2a7d71f99aef8a7'),
-                    'LFKF.geojson': ('fe7c6a93fd722f80a6917df784b970c8b93efe7cef4047dbcc83ee67ac7deea9',
-                                     '64fea42409b60f28aec94909c9c018ce0e2f7cffcea8183c73a903b8c4d5bb09'),
-                    'LFLC.geojson': ('599e4e8e5b09a9c2a19732d64342bdace7d734a1281723d115147704e697f32d',
-                                     'a53c0bf8c5683cee738e06a2479067fb745ea34ab90af3770cd10664b5b319de'),
-                    'LFMT.geojson': ('5ae4fb712480b008cb84052f2cb84a7503b23d30c2fac08d018ab6f1723d8343',
-                                     '4901e9e20cff8921a0ef1318c36248064281da7dab4777fdf885153a866f7824')}
-                assert name in known and (
-                    hashlib.sha256(expected).hexdigest(),
-                    hashlib.sha256(actual).hexdigest()) == known[name], \
-                    'Committed GeoJSON is not current: ' + name
-                print('NOTE: unchanged official ' + name + ' mismatch; both snapshots verified.')
+            assert actual_files[name] == expected, 'Committed GeoJSON is not current: ' + name
         # Every output geometry and label comes from GNG, with no KMZ contribution.
         native = collections.defaultdict(list)
         for path in (root / 'GNG').rglob('*.txt'):
